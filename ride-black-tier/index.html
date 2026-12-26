@@ -1592,7 +1592,7 @@ function estimateFare({
   const total = roundFare(amount);
   return {
     total,
-    formatted: `${total}`,
+    formatted: `$${total}`,
     lines,
     passengers: guestCount,
     luggage: bagCount,
@@ -1602,7 +1602,7 @@ function estimateFare({
 }
 
 function formatMoney(value) {
-  return `${Number(value).toLocaleString("en-US")}`;
+  return `$${Number(value).toLocaleString("en-US")}`;
 }
 
 
