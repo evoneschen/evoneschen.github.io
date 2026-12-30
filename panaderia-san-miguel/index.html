@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Panadería San Miguel — Mexican Bakery on East Lake Street</title>
+<meta name="description" content="Family-owned Mexican bakery at 1623 E Lake St, Minneapolis. Pan dulce, tres leches and custom cakes."><link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,800;1,9..144,500&family=Nunito+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>:root{--bg:#fff4df;--ink:#382014;--accent:#b83e24;--dark:#173e72;--soft:#f8dfb6;--line:#38201430;--frame:#fffaf0;--logo:74px;--weight:800;--dark-ink:#fff4df;--dark-accent:#ffcf63;--hero-bg:#efb83f;--hero-ink:#382014;--head:Fraunces,serif;--body:'Nunito Sans',sans-serif;--card-radius:28px;--photo-radius:24px;--logo-m:54px}
+:root{--mx:0;--my:0;--sy:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:12px}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.65;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit}
+h1,h2,h3{font-family:var(--head);font-weight:var(--weight,500);line-height:1.02;letter-spacing:var(--tracking,-.025em)}
+h2{font-size:clamp(38px,5vw,72px)}em{font-style:var(--em,italic);color:var(--heading-accent,var(--accent))}
+.wrap{width:min(1240px,calc(100% - 64px));margin:0 auto}
+section{padding:108px 0;position:relative}
+.concept{background:#171714;color:#f7f4eb;text-align:center;font:500 11px/1.4 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:9px 16px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px 0;min-height:98px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;min-width:0}
+.brand img{height:var(--logo,64px);width:auto;max-width:250px;object-fit:contain;background:var(--logo-bg,transparent);border-radius:var(--logo-radius,0);padding:var(--logo-pad,0)}
+.brand span{font-family:var(--head);font-size:25px;line-height:1}
+.links{display:flex;gap:30px;font-size:14px;font-weight:600}.links a{text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:13px 24px;background:var(--accent);color:var(--on-accent,#fff);text-decoration:none;border:1px solid var(--accent);border-radius:var(--radius-btn,999px);font-size:14px;font-weight:700;line-height:1.25;transition:transform .25s,background .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn.secondary{background:transparent;color:inherit;border-color:currentColor}
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;margin-bottom:22px;display:flex;align-items:center;gap:12px}
+.eyebrow:before{content:"";display:inline-block;width:30px;height:1px;background:currentColor;flex:none}
+.hero{position:relative;overflow:hidden;isolation:isolate;padding:44px 0 76px;background:var(--hero-bg,var(--bg));color:var(--hero-ink,var(--ink))}
+.hero-copy{position:relative;z-index:3}
+.hero h1{font-size:clamp(56px,6.7vw,100px);line-height:.94}
+.lead{font-size:18px;line-height:1.65;max-width:500px;margin:27px 0 32px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero-grid{display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:40px}
+.scene{position:relative;height:560px;perspective:1200px;min-width:0}
+.space{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(calc(var(--my)*-8deg)) rotateY(calc(var(--mx)*12deg));transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.card{position:absolute;margin:0;padding:9px;background:var(--frame,#fff);box-shadow:0 30px 60px rgba(0,0,0,.25);border-radius:var(--card-radius,6px);overflow:hidden}
+.card img{width:100%;height:100%;object-fit:cover;border-radius:calc(var(--card-radius,6px) * .7)}
+.layered .c1{width:66%;height:88%;left:15%;top:4%;transform:translateZ(0) rotateY(-9deg) rotateZ(-2deg)}
+.layered .c2{width:43%;height:43%;left:0;bottom:1%;transform:translateZ(100px) rotateY(12deg) rotateZ(-7deg);animation:float 7s ease-in-out infinite}
+.layered .c3{width:38%;height:37%;right:0;top:12%;transform:translateZ(130px) rotateY(-16deg) rotateZ(7deg);animation:float 8s ease-in-out -3s infinite}
+.badge{position:absolute;z-index:5;right:5%;bottom:5%;width:112px;height:112px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;background:var(--badge-bg,var(--accent));color:var(--badge-ink,var(--on-accent,#fff));font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;line-height:1.3;transform:translateZ(160px);box-shadow:0 12px 30px #0003}
+.orbit{position:absolute;width:92%;aspect-ratio:1;left:4%;top:50%;transform:translateY(-50%);border:1px solid var(--line,rgba(127,127,127,.35));border-radius:50%;pointer-events:none}
+.orbit:after{content:"";position:absolute;inset:7%;border:1px solid inherit;border-radius:50%}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -13px}}
+.strip{background:var(--dark);color:var(--dark-ink,#fff);padding:20px 0;border-block:1px solid rgba(0,0,0,.1)}
+.strip .wrap{display:flex;justify-content:space-between;gap:20px;align-items:center;font-size:13px;letter-spacing:.13em;text-transform:uppercase;font-weight:600}
+.strip span+span:before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:currentColor;margin-right:20px;vertical-align:middle}
+.story{display:grid;grid-template-columns:.95fr 1.05fr;gap:88px;align-items:center}
+.story .photo{width:100%;height:530px;object-fit:cover;border-radius:var(--photo-radius,4px)}
+.story p{font-size:18px;margin-top:24px;max-width:560px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:48px}
+.section-head p{max-width:390px;font-size:16px}
+.offer-wrap{background:var(--soft)}
+.offers{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.offer{padding:36px 34px 38px 0;border-bottom:1px solid var(--line)}
+.offer .num{font-family:var(--head);font-size:18px;display:block;margin-bottom:35px;color:var(--num-color,var(--ink));opacity:.7}
+.offer h3{font-size:32px;margin-bottom:15px}.offer p{font-size:16px}
+.gallery{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;grid-auto-rows:300px}
+.gallery figure{margin:0;overflow:hidden;border-radius:var(--photo-radius,4px);position:relative;grid-column:span 2}
+.gallery figure:first-child,.gallery figure:last-child{grid-column:span 3}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.gallery figure:hover img{transform:scale(1.035)}
+.quote{background:var(--dark);color:var(--dark-ink,#fff);text-align:center}
+.quote .eyebrow{justify-content:center}.quote h2{max-width:1000px;margin:0 auto;font-size:clamp(42px,6.5vw,92px)}
+.quote h2 em{color:var(--dark-accent)}
+.quote p{max-width:640px;margin:28px auto 0;font-size:17px}
+.visit{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:center}
+.visit>img{width:100%;height:520px;object-fit:cover;border-radius:var(--photo-radius,4px)}
+dl{margin:34px 0 30px;border-top:1px solid var(--line)}
+dl div{display:grid;grid-template-columns:110px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
+dt{font-size:12px;text-transform:uppercase;letter-spacing:.12em;font-weight:700;padding-top:3px}
+dd{font-size:16px;overflow-wrap:anywhere}
+footer{background:var(--dark);color:var(--dark-ink,#fff);padding:38px 0}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:13px}
+footer strong{font-family:var(--head);font-size:25px;font-weight:500}
+.reveal{opacity:1;transform:none;transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.pending{opacity:0;transform:translateY(28px)}
+@media(max-width:960px){
+ .links{display:none}.hero-grid{gap:20px}.hero h1{font-size:64px}.story,.visit{gap:40px}
+ .gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:260px}.gallery figure,.gallery figure:first-child,.gallery figure:last-child{grid-column:span 1}
+}
+@media(max-width:760px){
+ .wrap{width:calc(100% - 36px)}section{padding:68px 0}
+ nav{min-height:78px;padding:12px 0;gap:12px}.brand img{height:var(--logo-m,48px);max-width:175px}.brand span{font-size:19px}
+ nav .btn{padding:10px 14px;min-height:42px;font-size:12px;white-space:nowrap}
+ .hero{padding:32px 0 50px}.hero-grid{grid-template-columns:1fr;gap:28px}
+ .hero h1{font-size:clamp(46px,13.5vw,64px)}.lead{font-size:16px;margin:21px 0 25px}
+ .scene{height:390px;width:100%;max-width:460px;justify-self:center}
+ .badge{width:82px;height:82px;font-size:10px;padding:8px;right:1%}
+ .card{padding:6px}.strip .wrap{justify-content:center;flex-wrap:wrap;gap:8px 18px;font-size:11px;text-align:center}
+ .strip span+span:before{display:none}
+ .story,.visit{grid-template-columns:1fr;gap:34px}.story .photo{height:360px}.visit>img{height:340px}
+ .story p{font-size:16px}.section-head{display:block;margin-bottom:30px}.section-head p{margin-top:18px}
+ .offers{grid-template-columns:1fr}.offer{padding:28px 0}.offer .num{margin-bottom:14px}
+ .gallery{gap:10px;grid-auto-rows:220px}
+ footer .wrap{flex-direction:column;align-items:flex-start;gap:10px}
+ dl div{grid-template-columns:86px 1fr;gap:10px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .reveal.pending{opacity:1;transform:none}.space{transform:none!important}}
+.top{background:#efb83f}.hero{text-align:center;padding:18px 0 44px}.hero-grid{display:block}.eyebrow{justify-content:center}.hero h1{font-size:clamp(48px,5.6vw,78px);letter-spacing:-.015em;line-height:1.02;font-weight:650}.lead{margin:16px auto 20px;max-width:720px}.hero .actions{justify-content:center}
+.ring-scene{height:350px;margin-top:0;perspective:1400px}
+.ring{position:absolute;width:250px;height:270px;left:50%;top:35px;margin-left:-125px;transform-style:preserve-3d;transform:translateZ(-360px) rotateX(-7deg) rotateY(var(--a,0deg))}
+.ring .card{inset:0;transform:rotateY(calc(var(--i)*60deg)) translateZ(360px);border-radius:120px 120px 20px 20px;padding:8px}
+.ring .card img{border-radius:112px 112px 13px 13px}
+.story .photo{border-radius:300px 300px 24px 24px}.offers{gap:0 30px}
+@media(max-width:760px){.hero h1{font-size:45px;line-height:1.05}.ring-scene{height:275px}.ring{width:132px;height:158px;margin-left:-66px;top:52px;transform:translateZ(-210px) rotateX(-7deg) rotateY(var(--a,0deg))}.ring .card{transform:rotateY(calc(var(--i)*60deg)) translateZ(210px);border-radius:75px 75px 14px 14px}.ring .card img{border-radius:68px 68px 10px 10px}.story .photo{border-radius:180px 180px 20px 20px}}
+.strip span:first-child:before{display:none}
+.strip .wrap{gap:18px}
+.hero h1{text-wrap:balance}
+@media(max-width:760px){
+ .concept{font-size:9px;letter-spacing:.06em;padding:7px 10px}
+ .eyebrow{font-size:10px;letter-spacing:.12em}
+ .brand span{font-size:17px}
+ .hero h1{line-height:1.03}
+}
+</style></head>
+<body id="top"><div class="concept">Sample website concept made for Panadería San Miguel · not the official site</div>
+<div class="top"><div class="wrap"><nav><a class="brand" href="#top"><img src="assets/logo.png" alt="Panadería San Miguel logo"><span>Panadería San Miguel</span></a><div class="links"><a href="#about">Our story</a><a href="#offers">Bakery</a><a href="#gallery">Gallery</a><a href="#visit">Visit</a></div><a class="btn" href="https://order.spoton.com/so-panaderia-san-miguel-18644/minneapolis-mn/660a084e5526e96053851246">Order online</a></nav></div></div>
+<header class="hero"><div class="wrap hero-grid"><div class="hero-copy"><div class="eyebrow">East Lake Street · South Minneapolis</div><h1>Pan dulce &amp; cakes<br><em>straight from home.</em></h1><p class="lead">A family-owned Mexican bakery bringing recipes from Morelos, Mexico to Minneapolis, with sweet bread and cakes for your celebrations.</p><div class="actions"><a class="btn " href="https://order.spoton.com/so-panaderia-san-miguel-18644/minneapolis-mn/660a084e5526e96053851246">Order online<span aria-hidden="true">↗</span></a><a class="btn secondary" href="#gallery">Explore the gallery<span aria-hidden="true">↗</span></a></div></div><div class="scene ring-scene"><div class="ring"><figure class="card" style="--i:0"><img src="assets/p04.jpg" alt="Tray of colorful Mexican sweet bread" class="" loading="eager"></figure><figure class="card" style="--i:1"><img src="assets/p08.jpg" alt="White cake decorated with red roses" class="" loading="eager"></figure><figure class="card" style="--i:2"><img src="assets/p02.jpg" alt="Freshly baked sweet rolls" class="" loading="eager"></figure><figure class="card" style="--i:3"><img src="assets/p13.jpg" alt="Layered green and blue celebration cake" class="" loading="eager"></figure><figure class="card" style="--i:4"><img src="assets/p10.jpg" alt="Sugar-dusted donuts" class="" loading="eager"></figure><figure class="card" style="--i:5"><img src="assets/p07.jpg" alt="Purple and white cross cake" class="" loading="eager"></figure></div></div></div></header>
+<div class="strip"><div class="wrap"><span>Pan dulce</span><span>Tres leches</span><span>Custom cakes</span><span>Open every day</span></div></div>
+<main>
+<section id="about"><div class="wrap story"><img src="assets/p02.jpg" alt="Tray of freshly baked bread" class="photo reveal" loading="eager"><div class="reveal"><div class="eyebrow">Our story</div><h2>From Morelos<br><em>to Lake Street.</em></h2><p>Our recipes trace back to Morelos, Mexico. For over two decades, our family bakery has shared Mexican sweet bread, pastries, and cakes with South Minneapolis.</p><p>Each morning, the ovens come to life at 7 AM, ready for a new day of pan dulce.</p></div></div></section>
+<section id="offers" class="offer-wrap"><div class="wrap"><div class="section-head reveal"><div><div class="eyebrow">From the bakery</div><h2>Something sweet<br><em>for every occasion.</em></h2></div><p>Stop in for bread, or order online for your next gathering.</p></div><div class="offers"><article class="offer reveal"><span class="num">01</span><h3>Pan dulce</h3><p>Traditional Mexican sweet bread, including conchas, galletas, and pastries.</p></article><article class="offer reveal"><span class="num">02</span><h3>Tres leches</h3><p>More than seven flavors, including piña colada and mocha con nuez, along with classic chocoflan.</p></article><article class="offer reveal"><span class="num">03</span><h3>Custom cakes</h3><p>Choose the flavor, design, and style for quinceañeras, weddings, baptisms, and birthdays.</p></article></div></div></section>
+<section id="gallery"><div class="wrap"><div class="section-head reveal"><div><div class="eyebrow">The sweet side</div><h2>Fresh from<br><em>our bakery.</em></h2></div></div><div class="gallery"><figure class="reveal"><img src="assets/p04.jpg" alt="Assorted colorful sweet breads" class="" loading="eager"></figure><figure class="reveal"><img src="assets/p07.jpg" alt="Purple and white custom cake" class="" loading="eager"></figure><figure class="reveal"><img src="assets/p13.jpg" alt="Green custom cake" class="" loading="eager"></figure><figure class="reveal"><img src="assets/p03.jpg" alt="Donuts with assorted toppings" class="" loading="eager"></figure><figure class="reveal"><img src="assets/p12.jpg" alt="Dessert display" class="" loading="eager"></figure><figure class="reveal"><img src="assets/p08.jpg" alt="Celebration cake with red roses" class="" loading="eager"></figure></div></div></section>
+<section class="quote"><div class="wrap reveal"><div class="eyebrow">Celebrations</div><h2>Life is sweeter<br><em>with cake.</em></h2><p>Call us to talk about a custom cake for your next celebration.</p></div></section>
+<section id="visit"><div class="wrap visit"><div class="reveal"><div class="eyebrow">Come visit</div><h2>We’ll see<br><em>you soon.</em></h2><dl><div><dt>Address</dt><dd>1623 E Lake St, Minneapolis, MN 55407</dd></div><div><dt>Hours</dt><dd>Monday–Sunday, 7:00 am–8:00 pm</dd></div><div><dt>Email</dt><dd><a href="mailto:sanmiguel.mn.panaderia@gmail.com">sanmiguel.mn.panaderia@gmail.com</a></dd></div><div><dt>Phone</dt><dd><a href="tel:+16127218682">(612) 721-8682</a></dd></div></dl><div class="actions"><a class="btn " href="https://order.spoton.com/so-panaderia-san-miguel-18644/minneapolis-mn/660a084e5526e96053851246">Order online<span aria-hidden="true">↗</span></a><a class="btn secondary" href="https://www.google.com/maps/search/?api=1&amp;query=Panader%C3%ADa+San+Miguel+1623+E+Lake+St%2C+Minneapolis%2C+MN+55407">Get directions<span aria-hidden="true">↗</span></a></div></div><img src="assets/p03.jpg" alt="Assorted donuts at Panadería San Miguel" class="reveal" loading="eager"></div></section>
+</main>
+<footer><div class="wrap"><strong>Panadería San Miguel</strong><span>Concept by Evan · photos and logo from panaderiasanmiguelmn.com</span></div></footer>
+<script>
+document.documentElement.classList.add('js');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!still&&'IntersectionObserver'in window){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pending');io.unobserve(e.target)}}),{threshold:.06});
+ document.querySelectorAll('.reveal').forEach(e=>{if(e.getBoundingClientRect().top>innerHeight){e.classList.add('pending');io.observe(e)}});
+}
+addEventListener('pointermove',e=>{if(still||e.pointerType==='touch')return;document.documentElement.style.setProperty('--mx',(e.clientX/innerWidth-.5).toFixed(3));document.documentElement.style.setProperty('--my',(e.clientY/innerHeight-.5).toFixed(3))},{passive:true});
+const ring=document.querySelector('.ring');
+if(ring&&!still){let a=0,last=performance.now();function tick(t){a-=Math.min(t-last,50)*.008;last=t;ring.style.setProperty('--a',a+'deg');requestAnimationFrame(tick)}requestAnimationFrame(tick)}
+<\/script></body></html>
