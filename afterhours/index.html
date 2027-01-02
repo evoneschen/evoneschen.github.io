@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Afterhours Media | Websites, Ads &amp; AI Receptionists for Twin Cities Businesses</title>
+<meta name="description" content="Afterhours Media keeps your Twin Cities business answering, booking and selling after hours. Websites, Meta ads, missed-call text-back and an AI receptionist for contractors, restaurants and salons.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Afterhours Media">
+<meta property="og:description" content="We keep your business answering, booking and selling after hours.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://evoneschen.github.io/afterhours/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/Poppins-Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/Poppins-Regular.woff" as="font" type="font/woff" crossorigin>
+<style>
+@font-face{font-family:Poppins;src:url(assets/Poppins-Regular.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:Poppins;src:url(assets/Poppins-Medium.woff) format("woff");font-weight:500;font-display:swap}
+@font-face{font-family:Poppins;src:url(assets/Poppins-SemiBold.woff) format("woff");font-weight:600;font-display:swap}
+@font-face{font-family:Poppins;src:url(assets/Poppins-Bold.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:Poppins;src:url(assets/Poppins-ExtraBold.woff) format("woff");font-weight:800;font-display:swap}
+
+:root{
+  --bg:#000;--fg:#fff;--amber:#E8940C;
+  --muted:#9a9a9a;--muted2:#6e6e6e;--line:#1e1e1e;--line2:#2c2c2c;--panel:#0b0b0b;
+  --pad:clamp(20px,5vw,48px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+section[id]{scroll-margin-top:84px}
+html{scroll-behavior:smooth;background:#000;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font-family:Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+.skip{position:absolute;left:-999px;top:0}.skip:focus{left:12px;top:12px;background:#fff;color:#000;padding:8px 12px;z-index:99}
+
+/* Wordmark */
+.logo{display:inline-flex;flex-direction:column;align-items:flex-end;line-height:1;color:#fff}
+.logo .w{font-weight:700;font-size:26px;letter-spacing:-.035em;white-space:nowrap}
+.logo .w i{font-style:normal;color:var(--amber)}
+.logo .m{font-weight:500;font-size:7.5px;letter-spacing:.62em;margin-top:5px;margin-right:-.35em;color:#fff}
+.logo.lg .w{font-size:clamp(52px,13vw,112px)}
+.logo.lg .m{font-size:clamp(11px,2.4vw,20px);margin-top:clamp(8px,1.6vw,14px)}
+
+/* Header */
+header{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.82);backdrop-filter:saturate(140%) blur(14px);-webkit-backdrop-filter:saturate(140%) blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.nav ul{display:none;list-style:none;gap:32px}
+.nav ul a{font-size:14px;color:#cfcfcf;transition:color .2s}
+.nav ul a:hover{color:#fff}
+.nav .right{display:flex;align-items:center;gap:14px}
+.menu-btn{display:inline-flex;width:42px;height:42px;align-items:center;justify-content:center;border:1px solid var(--line2);border-radius:999px}
+.menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:16px;height:1.5px;background:#fff;position:relative;transition:.2s}
+.menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0}
+.menu-btn span::before{top:-5px}.menu-btn span::after{top:5px}
+.mobile-menu{display:none;border-top:1px solid var(--line);padding:8px var(--pad) 20px}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px}
+@media(min-width:900px){.nav ul{display:flex}.menu-btn{display:none}.mobile-menu{display:none!important}}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;padding:14px 24px;font-weight:500;font-size:15px;line-height:1;transition:background .2s,color .2s,border-color .2s,transform .2s;white-space:nowrap}
+.btn svg{width:16px;height:16px}
+.btn-primary{background:#fff;color:#000}
+.btn-primary:hover{background:var(--amber);color:#000}
+.btn-ghost{border:1px solid var(--line2);color:#fff}
+.btn-ghost:hover{border-color:#fff}
+.btn-sm{padding:11px 18px;font-size:13.5px}
+.btn-amber{background:var(--amber);color:#000}
+.btn-amber:hover{background:#fff}
+
+/* Type */
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--amber)}
+h1,h2,h3{font-weight:600;letter-spacing:-.03em;line-height:1.08}
+h2{font-size:clamp(30px,5.2vw,52px)}
+h3{font-size:20px;letter-spacing:-.02em}
+.lead{color:#bdbdbd;font-size:clamp(16px,1.6vw,18px);max-width:60ch}
+.sec{padding:clamp(72px,11vw,140px) 0;border-top:1px solid var(--line)}
+.sec-head{display:grid;gap:18px;margin-bottom:clamp(36px,6vw,64px)}
+.sec-head .lead{margin-top:4px}
+@media(min-width:900px){.sec-head.split{grid-template-columns:1.1fr .9fr;align-items:end;gap:48px}}
+
+/* Hero */
+.hero{position:relative;padding:clamp(56px,10vw,120px) 0 clamp(64px,9vw,120px);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:auto -20% -60% auto;width:70vw;height:70vw;max-width:900px;max-height:900px;border-radius:50%;background:radial-gradient(circle,rgba(232,148,12,.13),rgba(232,148,12,0) 62%);pointer-events:none}
+.hero-grid{position:relative;display:grid;gap:48px}
+.hero h1{font-size:clamp(40px,8.4vw,84px);font-weight:600;letter-spacing:-.04em;line-height:1.02;margin:22px 0 22px;max-width:14ch}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero .lead{font-size:clamp(16px,1.8vw,19px)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+.hero-meta span{display:inline-flex;align-items:center;gap:8px}
+.hero-meta span::before{content:"";width:4px;height:4px;border-radius:50%;background:#555}
+
+/* Phone demo */
+.phone{position:relative;width:100%;max-width:360px;margin:0 auto;border-radius:40px;border:1px solid #262626;background:#070707;padding:12px;box-shadow:0 40px 80px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.02) inset}
+.phone-screen{border-radius:30px;background:#0c0c0c;overflow:hidden;border:1px solid #1a1a1a;display:flex;flex-direction:column;height:600px}
+.ph-status{display:flex;justify-content:space-between;padding:14px 22px 4px;font-size:12px;font-weight:500;color:#ddd}
+.ph-head{display:flex;align-items:center;gap:12px;padding:12px 18px 14px;border-bottom:1px solid var(--line)}
+.ph-avatar{width:38px;height:38px;border-radius:50%;background:#000;border:1px solid #2a2a2a;display:flex;align-items:center;justify-content:center}
+.ph-avatar svg{width:24px;height:24px}
+.ph-name{font-size:14px;font-weight:500;line-height:1.2}
+.ph-sub{font-size:11.5px;color:var(--muted)}
+.ph-tag{margin-left:auto;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);border:1px solid rgba(232,148,12,.4);border-radius:999px;padding:4px 8px}
+.thread{flex:1;overflow-y:auto;padding:16px 14px 10px;display:flex;flex-direction:column;gap:8px;scrollbar-width:none}
+.thread::-webkit-scrollbar{display:none}
+.sys{align-self:center;text-align:center;font-size:11.5px;color:var(--muted);padding:6px 0 4px;opacity:0;transform:translateY(6px);transition:.35s}
+.sys.show{opacity:1;transform:none}
+.sys b{display:block;color:#e6e6e6;font-weight:500;font-size:12.5px}
+.sys .miss{color:#ff6b6b}
+.msg{max-width:82%;padding:10px 14px;border-radius:18px;font-size:13.5px;line-height:1.45;opacity:0;transform:translateY(8px) scale(.98);transition:opacity .35s,transform .35s}
+.msg.show{opacity:1;transform:none}
+.msg.in{align-self:flex-start;background:#1c1c1c;color:#f1f1f1;border-bottom-left-radius:6px}
+.msg.out{align-self:flex-end;background:#f2f2f2;color:#111;border-bottom-right-radius:6px}
+.msg .t{display:block;font-size:10px;opacity:.55;margin-top:4px}
+.typing{align-self:flex-start;display:none;gap:4px;padding:12px 14px;background:#1c1c1c;border-radius:18px;border-bottom-left-radius:6px}
+.typing.show{display:inline-flex}
+.typing i{width:6px;height:6px;border-radius:50%;background:#888;animation:blink 1.1s infinite}
+.typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+@keyframes blink{0%,80%,100%{opacity:.3}40%{opacity:1}}
+.booked{align-self:stretch;margin-top:6px;border:1px solid rgba(232,148,12,.45);background:rgba(232,148,12,.07);border-radius:14px;padding:12px 14px;font-size:12.5px;opacity:0;transform:translateY(8px);transition:.4s}
+.booked.show{opacity:1;transform:none}
+.booked b{display:flex;align-items:center;gap:8px;font-weight:500;color:#fff}
+.booked b::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--amber)}
+.booked span{color:#bdbdbd}
+.ph-input{display:flex;align-items:center;gap:10px;padding:10px 14px 16px;border-top:1px solid var(--line)}
+.ph-input div{flex:1;border:1px solid #262626;border-radius:999px;padding:8px 14px;font-size:12.5px;color:#666}
+.replay{position:absolute;right:22px;bottom:-18px;background:#fff;color:#000;border-radius:999px;padding:9px 14px;font-size:12.5px;font-weight:500;display:inline-flex;gap:6px;align-items:center}
+.replay:hover{background:var(--amber)}
+.demo-note{text-align:center;color:var(--muted2);font-size:12px;margin-top:30px}
+@media(min-width:960px){
+  .hero-grid{grid-template-columns:1.15fr .85fr;align-items:center;gap:64px}
+}
+
+/* Problem */
+.prob-grid{display:grid;gap:14px}
+.card{border:1px solid var(--line);border-radius:20px;padding:28px 24px;background:var(--panel)}
+.card .n{font-size:12px;letter-spacing:.2em;color:var(--amber);font-weight:500}
+.card h3{margin:16px 0 10px}
+.card p{color:var(--muted);font-size:15px}
+@media(min-width:760px){.prob-grid{grid-template-columns:repeat(3,1fr);gap:18px}}
+.example{margin-top:22px;border:1px dashed var(--line2);border-radius:16px;padding:20px 22px;display:grid;gap:6px}
+.example .lbl{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted2)}
+.example p{color:#cfcfcf;font-size:15px}
+.example strong{color:#fff;font-weight:500}
+
+/* Services */
+.svc{display:grid;border-top:1px solid var(--line)}
+.svc-item{display:grid;gap:14px;padding:32px 0;border-bottom:1px solid var(--line)}
+.svc-item .k{font-size:13px;color:var(--muted2);letter-spacing:.1em}
+.svc-item h3{font-size:clamp(22px,3vw,30px);font-weight:600}
+.svc-item p{color:var(--muted);font-size:15px;max-width:52ch}
+.svc-item ul{list-style:none;display:grid;gap:8px;margin-top:6px}
+.svc-item li{position:relative;padding-left:18px;font-size:14.5px;color:#d6d6d6}
+.svc-item li::before{content:"";position:absolute;left:0;top:.65em;width:6px;height:6px;border-radius:50%;background:var(--amber)}
+@media(min-width:860px){.svc-item{grid-template-columns:80px 1fr 1.2fr;gap:32px;padding:44px 0}.svc-item ul{margin-top:0}}
+
+/* Steps */
+.steps{display:grid;gap:0;counter-reset:s}
+.step{display:grid;grid-template-columns:48px 1fr;gap:18px;padding:26px 0;border-top:1px solid var(--line)}
+.step:last-child{border-bottom:1px solid var(--line)}
+.step .num{font-size:14px;color:var(--amber);font-weight:500;padding-top:4px}
+.step h3{margin-bottom:6px}
+.step p{color:var(--muted);font-size:15px;max-width:60ch}
+@media(min-width:860px){.steps{grid-template-columns:repeat(4,1fr);gap:28px}.step{grid-template-columns:1fr;border-top:1px solid var(--line2);padding-top:22px}.step:last-child{border-bottom:0}}
+
+/* Demo section */
+.demo-grid{display:grid;gap:44px;align-items:center}
+.demo-points{list-style:none;display:grid;gap:18px;margin-top:28px}
+.demo-points li{display:grid;grid-template-columns:28px 1fr;gap:12px;color:#cfcfcf;font-size:15px}
+.demo-points li b{color:#fff;font-weight:500}
+.demo-points .ic{width:28px;height:28px;border-radius:50%;border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--amber)}
+@media(min-width:900px){.demo-grid{grid-template-columns:1fr 1fr;gap:72px}}
+
+/* Pilot */
+.pilot{border:1px solid var(--line2);border-radius:28px;padding:clamp(28px,5vw,64px);background:linear-gradient(180deg,#0d0d0d,#050505);position:relative;overflow:hidden}
+.pilot::after{content:"";position:absolute;right:-120px;top:-160px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(232,148,12,.16),transparent 65%);pointer-events:none}
+.pilot-grid{position:relative;display:grid;gap:36px}
+.pilot h2{margin:18px 0 16px}
+.pilot-big{display:flex;align-items:baseline;gap:12px;margin:8px 0 4px}
+.pilot-big b{font-size:clamp(56px,10vw,96px);font-weight:600;letter-spacing:-.05em;line-height:1}
+.pilot-big span{color:var(--muted);font-size:16px}
+.pilot ul{list-style:none;display:grid;gap:14px}
+.pilot li{display:grid;grid-template-columns:22px 1fr;gap:12px;color:#d6d6d6;font-size:15px}
+.pilot li svg{width:18px;height:18px;margin-top:4px;color:var(--amber)}
+.pilot .fine{color:var(--muted2);font-size:13px;margin-top:22px}
+@media(min-width:900px){.pilot-grid{grid-template-columns:1fr 1fr;gap:64px;align-items:center}}
+
+/* Pricing */
+.plans{display:grid;gap:16px}
+.plan{border:1px solid var(--line);border-radius:22px;padding:30px 26px;display:flex;flex-direction:column;background:var(--panel)}
+.plan.featured{border-color:rgba(232,148,12,.55);background:linear-gradient(180deg,#100c05,#070707)}
+.plan .tag{align-self:flex-start;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);margin-bottom:14px;min-height:16px}
+.plan h3{font-size:22px}
+.plan .for{color:var(--muted);font-size:14px;margin-top:4px}
+.price{margin:24px 0 4px;display:flex;align-items:baseline;gap:6px}
+.price b{font-size:40px;font-weight:600;letter-spacing:-.04em}
+.price span{color:var(--muted);font-size:15px}
+.setup{color:#cfcfcf;font-size:14px}
+.plan ul{list-style:none;display:grid;gap:10px;margin:24px 0 28px;padding-top:22px;border-top:1px solid var(--line)}
+.plan li{position:relative;padding-left:22px;font-size:14.5px;color:#d6d6d6}
+.plan li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:5px;border-left:1.5px solid var(--amber);border-bottom:1.5px solid var(--amber);transform:rotate(-45deg)}
+.plan li.off{color:#5f5f5f}
+.plan li.off::before{width:9px;height:0;border-left:0;border-bottom:1.5px solid #444;transform:none;top:.75em}
+.plan .btn{margin-top:auto}
+@media(min-width:900px){.plans{grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}}
+.price-notes{margin-top:26px;display:grid;gap:8px;color:var(--muted);font-size:13.5px}
+.price-notes b{color:#ddd;font-weight:500}
+
+/* About */
+.about-grid{display:grid;gap:36px;align-items:center}
+.about-mark{aspect-ratio:1/1;max-width:360px;width:100%;border:1px solid var(--line);border-radius:28px;background:radial-gradient(circle at 70% 80%,rgba(232,148,12,.10),transparent 60%),#050505;display:flex;align-items:center;justify-content:center;margin:0 auto}
+.about-mark svg{width:46%;height:46%}
+.about p{color:#bdbdbd;font-size:16px;margin-top:16px;max-width:56ch}
+@media(min-width:860px){.about-grid{grid-template-columns:.8fr 1.2fr;gap:72px}}
+
+/* Contact */
+.contact{text-align:center}
+.contact h2{font-size:clamp(34px,6.5vw,72px);max-width:16ch;margin:20px auto 18px}
+.contact .lead{margin:0 auto}
+.contact-links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:36px}
+.contact-lines{margin-top:34px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 36px;font-size:clamp(16px,2vw,20px)}
+.contact-lines a{border-bottom:1px solid #333;padding-bottom:2px;transition:border-color .2s,color .2s}
+.contact-lines a:hover{color:var(--amber);border-color:var(--amber)}
+
+footer{border-top:1px solid var(--line);padding:44px 0 40px}
+.foot{display:flex;flex-direction:column;gap:24px;align-items:flex-start;justify-content:space-between}
+.foot small{color:var(--muted2);font-size:12.5px}
+@media(min-width:760px){.foot{flex-direction:row;align-items:center}}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.msg,.sys,.booked{transition:none}.typing i{animation:none}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="Afterhours Media, home"><span class="w">afterhours<i>.</i></span><span class="m">MEDIA</span></a>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#demo">AI demo</a></li>
+      <li><a href="#pilot">Spring Pilot</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+    <div class="right">
+      <a class="btn btn-primary btn-sm" href="#contact">Get a free demo</a>
+      <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu"><span></span></button>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mmenu" aria-label="Mobile">
+    <a href="#services">Services</a>
+    <a href="#demo">AI demo</a>
+    <a href="#pilot">Spring Pilot</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Twin Cities &middot; Websites, ads &amp; AI automation</span>
+      <h1>We keep your business answering, booking and selling <em>after hours.</em></h1>
+      <p class="lead">When you're on a job site, with a client, or asleep, your phone still rings. Afterhours Media builds the website, runs the ads, and sets up the AI receptionist and missed-call text-back that turn those calls into booked jobs.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#contact">Get a free demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="#demo">Watch the AI answer</a>
+      </div>
+      <div class="hero-meta">
+        <span>Home-service contractors</span><span>Restaurants</span><span>Salons</span><span>Minneapolis &amp; St. Paul</span>
+      </div>
+    </div>
+    <div>
+      <div class="phone" aria-label="Demo of an AI receptionist text conversation">
+        <div class="phone-screen">
+          <div class="ph-status"><span>11:47 PM</span><span aria-hidden="true" style="letter-spacing:1px;font-size:10px">&#9679;&#9679;&#9679;&#9679;</span></div>
+          <div class="ph-head">
+            <div class="ph-avatar"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#fff" fill-rule="evenodd" d="M27.2 17.5a14.5 14.5 0 1 0 0 29 14.5 14.5 0 0 0 0-29zm0 8.6a5.9 5.9 0 1 1 0 11.8 5.9 5.9 0 0 1 0-11.8z"/><rect x="35.2" y="17.5" width="8.2" height="29" fill="#fff"/><circle cx="50.6" cy="42.3" r="4.3" fill="#E8940C"/></svg></div>
+            <div><div class="ph-name">Your Business</div><div class="ph-sub">AI receptionist &middot; text</div></div>
+            <span class="ph-tag">Demo</span>
+          </div>
+          <div class="thread" data-thread aria-live="polite"></div>
+          <div class="ph-input"><div>Text message</div></div>
+        </div>
+        <button class="replay" data-replay type="button">&#8635; Replay</button>
+      </div>
+      <p class="demo-note">Interactive demo with a sample conversation. Not a live system.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="sec" id="problem">
+  <div class="wrap">
+    <div class="sec-head split reveal">
+      <div><span class="eyebrow">The problem</span><h2 style="margin-top:18px">A missed call after hours is a job that calls someone else.</h2></div>
+      <p class="lead">Most people who can't reach a business don't leave a voicemail. They move on to the next name on the list. If your crew is on site all day or your shop closes at night, those leads slip away without you ever knowing.</p>
+    </div>
+    <div class="prob-grid">
+      <div class="card reveal"><div class="n">01</div><h3>You're busy doing the work</h3><p>Hands full on a roof, under a sink, or with a client in the chair. The phone rings and nobody can grab it.</p></div>
+      <div class="card reveal"><div class="n">02</div><h3>Evenings and weekends count</h3><p>Homeowners plan projects after dinner and on weekends, exactly when most businesses aren't picking up.</p></div>
+      <div class="card reveal"><div class="n">03</div><h3>Slow replies lose to fast ones</h3><p>The business that answers first, even with a quick text, is usually the one that gets the estimate.</p></div>
+    </div>
+    <div class="example reveal">
+      <span class="lbl">Example math, not a result</span>
+      <p>Say one job is worth <strong>$4,000</strong> and just <strong>two</strong> missed calls a month would have become jobs. That's <strong>$8,000</strong> walking out the door. Your numbers will be different; we'll look at yours together.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="eyebrow">What we do</span><h2>Three pieces that work as one system.</h2><p class="lead">Get found, get the call, and never let the call go cold.</p></div>
+    <div class="svc">
+      <div class="svc-item reveal">
+        <div class="k">01</div>
+        <div><h3>Websites</h3><p>A custom, mobile-first site built around your real logo, photos and reviews, designed to turn visitors into estimate requests.</p></div>
+        <ul><li>Custom editorial design on your domain</li><li>Estimate and booking forms</li><li>Basic local SEO and Google Business Profile link</li><li>Standalone site: $1,500</li></ul>
+      </div>
+      <div class="svc-item reveal">
+        <div class="k">02</div>
+        <div><h3>Ads</h3><p>Meta ads that put your work in front of local customers who are ready to book, managed in your own ad account.</p></div>
+        <ul><li>Ad creatives made from your real photos and clips</li><li>Lead-form or landing-page campaigns</li><li>Weekly optimization and reporting</li><li>You approve every ad before it runs</li></ul>
+      </div>
+      <div class="svc-item reveal">
+        <div class="k">03</div>
+        <div><h3>AI receptionist &amp; automation</h3><p>The after-hours layer. Every missed call and new lead gets a fast, friendly reply and a path to a booked time.</p></div>
+        <ul><li>Missed-call text-back within seconds</li><li>Instant follow-up on form and ad leads</li><li>After-hours AI receptionist that collects job details and books estimates</li><li>Review requests by text after each job</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section class="sec" id="demo">
+  <div class="wrap demo-grid">
+    <div class="reveal">
+      <span class="eyebrow">See it work</span>
+      <h2 style="margin:18px 0 16px">11:47 PM. You missed the call. It still got booked.</h2>
+      <p class="lead">This is what a customer sees when they call after hours and nobody picks up: a text within seconds, a short conversation, and an estimate on the calendar by morning.</p>
+      <ul class="demo-points">
+        <li><span class="ic">1</span><span><b>Missed call detected.</b> The caller gets a text right away instead of silence.</span></li>
+        <li><span class="ic">2</span><span><b>Details collected.</b> The AI asks what they need, where, and how soon.</span></li>
+        <li><span class="ic">3</span><span><b>Estimate booked.</b> You wake up to a lead with a time on the calendar.</span></li>
+      </ul>
+      <div class="cta-row"><button class="btn btn-ghost" type="button" data-replay>&#8635; Replay the demo</button></div>
+    </div>
+    <div class="reveal">
+      <div class="phone" aria-label="Demo of an AI receptionist text conversation">
+        <div class="phone-screen">
+          <div class="ph-status"><span>11:47 PM</span><span aria-hidden="true" style="letter-spacing:1px;font-size:10px">&#9679;&#9679;&#9679;&#9679;</span></div>
+          <div class="ph-head">
+            <div class="ph-avatar"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#fff" fill-rule="evenodd" d="M27.2 17.5a14.5 14.5 0 1 0 0 29 14.5 14.5 0 0 0 0-29zm0 8.6a5.9 5.9 0 1 1 0 11.8 5.9 5.9 0 0 1 0-11.8z"/><rect x="35.2" y="17.5" width="8.2" height="29" fill="#fff"/><circle cx="50.6" cy="42.3" r="4.3" fill="#E8940C"/></svg></div>
+            <div><div class="ph-name">Your Business</div><div class="ph-sub">AI receptionist &middot; text</div></div>
+            <span class="ph-tag">Demo</span>
+          </div>
+          <div class="thread" data-thread aria-live="polite"></div>
+          <div class="ph-input"><div>Text message</div></div>
+        </div>
+        <button class="replay" data-replay type="button">&#8635; Replay</button>
+      </div>
+      <p class="demo-note">Sample conversation for illustration. Business name and details are examples.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="sec" id="how">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="eyebrow">How it works</span><h2>Simple, mostly by email, built around your schedule.</h2></div>
+    <div class="steps">
+      <div class="step reveal"><div class="num">01</div><div><h3>Tell us about your business</h3><p>A short questionnaire by email: your services, service area, average job value, and who answers the phone today.</p></div></div>
+      <div class="step reveal"><div class="num">02</div><div><h3>See your demo</h3><p>We put together a proposal with the right package, the pilot option, and a demo built for your business.</p></div></div>
+      <div class="step reveal"><div class="num">03</div><div><h3>We build in 3&ndash;7 days</h3><p>Site, automations and first ads. You approve everything by email before anything goes live.</p></div></div>
+      <div class="step reveal"><div class="num">04</div><div><h3>Launch and report</h3><p>Leads get answered and followed up automatically, and you get clear reports on what's working.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PILOT -->
+<section class="sec" id="pilot">
+  <div class="wrap">
+    <div class="pilot reveal">
+      <div class="pilot-grid">
+        <div>
+          <span class="eyebrow">Low-risk way to start</span>
+          <h2>The Spring Lead Pilot</h2>
+          <div class="pilot-big"><b>14</b><span>days of Meta ads</span></div>
+          <p class="lead" style="margin-top:14px">You pay only your ad spend. No management fee during the pilot.</p>
+          <div class="cta-row"><a class="btn btn-amber" href="#contact">Ask about the pilot</a></div>
+          <p class="fine">No promised lead counts. You approve every ad before it runs. Pilot spots are limited so each one gets full attention.</p>
+        </div>
+        <div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg><span>Suggested ad spend of $20&ndash;$30/day, about $300&ndash;$400 total, billed by Meta directly to your card.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg><span>3 ad concepts made from your real photos.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg><span>A Meta lead form or a landing page built for your business.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg><span>Missed-call text-back switched on so no lead goes cold.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg><span>A plain report at the end: spend, leads, cost per lead, and how fast each lead got a response.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg><span>Like it? Move to Growth or Full. If not, you keep your leads and owe nothing else.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="sec" id="pricing">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="eyebrow">Packages</span><h2>Clear pricing. No long contracts.</h2><p class="lead">Month-to-month after the first 3 months. Pick what fits, or start with the pilot.</p></div>
+    <div class="plans">
+      <div class="plan reveal">
+        <div class="tag">Starter</div>
+        <h3>Site + Follow-Up</h3>
+        <div class="for">Stop losing the leads you already get.</div>
+        <div class="price"><b>$497</b><span>/mo</span></div>
+        <div class="setup">$750 setup</div>
+        <ul>
+          <li>Missed-call text-back</li>
+          <li>Instant lead follow-up by text + email</li>
+          <li>Review-request automation</li>
+          <li>Basic online booking / estimate scheduling</li>
+          <li>Monthly summary</li>
+          <li>Website optional: $1,500 standalone</li>
+          <li class="off">After-hours AI receptionist</li>
+          <li class="off">Meta ads management</li>
+        </ul>
+        <a class="btn btn-ghost" href="#contact">Ask about Starter</a>
+      </div>
+      <div class="plan featured reveal">
+        <div class="tag">Growth &middot; Recommended</div>
+        <h3>Ads + Automation</h3>
+        <div class="for">Bring in new leads and answer every one.</div>
+        <div class="price"><b>$1,197</b><span>/mo</span></div>
+        <div class="setup">$1,000 setup</div>
+        <ul>
+          <li>Everything in Starter</li>
+          <li>After-hours AI receptionist / AI callback</li>
+          <li>Online booking / estimate scheduling</li>
+          <li>Meta ads: 3 new creatives a month, lead-form or landing-page campaign, weekly optimization</li>
+          <li>Weekly report + monthly review by email</li>
+          <li>Website optional add-on: $1,500</li>
+        </ul>
+        <a class="btn btn-primary" href="#contact">Ask about Growth</a>
+      </div>
+      <div class="plan reveal">
+        <div class="tag">Full</div>
+        <h3>Ads + Site + Automation</h3>
+        <div class="for">The whole system, done for you.</div>
+        <div class="price"><b>$1,997</b><span>/mo</span></div>
+        <div class="setup">$1,500 setup, site included</div>
+        <ul>
+          <li>Everything in Growth</li>
+          <li>Full custom editorial website on your domain</li>
+          <li>Hosting + site care included</li>
+          <li>Meta ads: 6 creatives a month including short video edits, A/B tests, retargeting</li>
+          <li>Weekly report + monthly review</li>
+        </ul>
+        <a class="btn btn-ghost" href="#contact">Ask about Full</a>
+      </div>
+    </div>
+    <div class="price-notes reveal">
+      <p><b>Just want a website?</b> A standalone custom site is $1,500, and the pilot can come after.</p>
+      <p>Meta ad spend is paid by you directly from your own ad account, so it never passes through us. Hosting and site care are an add-on for Starter and Growth.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="sec" id="about">
+  <div class="wrap about-grid">
+    <div class="about-mark reveal" aria-hidden="true">
+      <svg viewBox="0 0 64 64"><path fill="#fff" fill-rule="evenodd" d="M27.2 17.5a14.5 14.5 0 1 0 0 29 14.5 14.5 0 0 0 0-29zm0 8.6a5.9 5.9 0 1 1 0 11.8 5.9 5.9 0 0 1 0-11.8z"/><rect x="35.2" y="17.5" width="8.2" height="29" fill="#fff"/><circle cx="50.6" cy="42.3" r="4.3" fill="#E8940C"/></svg>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">About</span>
+      <h2 style="margin-top:18px">Built by someone who works nights.</h2>
+      <p>I'm Evan, the founder of Afterhours Media here in the Twin Cities. I work nights, so I know what it's like to be unavailable when someone needs you. That's the gap this business closes: your customers get an answer, even when you can't pick up.</p>
+      <p>You'll work with me directly, by email, on your schedule.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec contact" id="contact">
+  <div class="wrap reveal">
+    <span class="eyebrow" style="justify-content:center">Contact</span>
+    <h2>Let's make sure nobody gets your voicemail.</h2>
+    <p class="lead">Tell me about your business and I'll put together a free demo showing how it could answer, book and follow up after hours.</p>
+    <div class="contact-links">
+      <a class="btn btn-primary" href="mailto:evanvoneschen@gmail.com?subject=Afterhours%20Media%20demo">Email for a free demo</a>
+      <a class="btn btn-ghost" href="tel:+16125649332">Call (612) 564-9332</a>
+    </div>
+    <div class="contact-lines">
+      <a href="mailto:evanvoneschen@gmail.com">evanvoneschen@gmail.com</a>
+      <a href="tel:+16125649332">(612) 564-9332</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a href="#top" class="logo" aria-label="Afterhours Media"><span class="w">afterhours<i>.</i></span><span class="m">MEDIA</span></a>
+    <small>&copy; 2027 Afterhours Media &middot; Minneapolis &amp; St. Paul, MN</small>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // mobile menu
+  var mb=document.querySelector('.menu-btn'), mm=document.getElementById('mmenu');
+  mb.addEventListener('click',function(){var o=mm.classList.toggle('open');mb.setAttribute('aria-expanded',o);});
+  mm.addEventListener('click',function(e){if(e.target.tagName==='A'){mm.classList.remove('open');mb.setAttribute('aria-expanded','false');}});
+
+  // reveal
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window && !reduce){
+    var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{threshold:.12});
+    els.forEach(function(e){io.observe(e);});
+    setTimeout(function(){els.forEach(function(e){e.classList.add('in');});},3000);
+  } else { els.forEach(function(e){e.classList.add('in');}); }
+
+  // demo conversation (sample, no backend)
+  var script=[
+    {k:'sys',html:'<span class="miss">Missed call</span><b>(612) 555-0148</b>11:47 PM'},
+    {k:'in',typing:true,text:'Sorry we missed your call! This is the after-hours assistant for Your Business. What can we help you with?',t:'11:47 PM'},
+    {k:'out',text:'Hi, I need an estimate for a new paver patio in my backyard.',t:'11:49 PM'},
+    {k:'in',typing:true,text:'Happy to help with that. About how big is the space, and what city are you in?',t:'11:49 PM'},
+    {k:'out',text:'Around 400 sq ft, in Edina. Hoping to get it done this spring.',t:'11:52 PM'},
+    {k:'in',typing:true,text:'Got it. We can book a free on-site estimate. Would Tuesday at 10:00 AM or Wednesday at 4:30 PM work better?',t:'11:52 PM'},
+    {k:'out',text:'Tuesday at 10 works.',t:'11:53 PM'},
+    {k:'in',typing:true,text:"You're booked for Tuesday at 10:00 AM. We'll send a reminder the day before. Thanks, and have a good night!",t:'11:53 PM'},
+    {k:'booked',html:'<b>Estimate booked</b><span>Tue 10:00 AM &middot; Paver patio, Edina &middot; details sent to the owner</span>'}
+  ];
+  var threads=[].slice.call(document.querySelectorAll('[data-thread]'));
+  var timers=threads.map(function(){return [];});
+  function clear(i){timers[i].forEach(clearTimeout);timers[i]=[];}
+  function later(i,fn,ms){timers[i].push(setTimeout(fn,ms));}
+  function run(i){
+    clear(i);
+    var th=threads[i]; th.innerHTML='';
+    var typing=document.createElement('div'); typing.className='typing'; typing.innerHTML='<i></i><i></i><i></i>';
+    var t=reduce?0:500;
+    script.forEach(function(s){
+      if(s.typing && !reduce){
+        (function(at){later(i,function(){th.appendChild(typing);typing.classList.add('show');th.scrollTop=th.scrollHeight;},at);})(t);
+        t+=1100;
+      }
+      (function(s,at){later(i,function(){
+        typing.classList.remove('show'); if(typing.parentNode) typing.parentNode.removeChild(typing);
+        var el=document.createElement('div');
+        if(s.k==='sys'){el.className='sys';el.innerHTML=s.html;}
+        else if(s.k==='booked'){el.className='booked';el.innerHTML=s.html;}
+        else{el.className='msg '+s.k;el.textContent=s.text;var sp=document.createElement('span');sp.className='t';sp.textContent=s.t;el.appendChild(sp);}
+        th.appendChild(el);
+        void el.offsetHeight; el.classList.add('show');
+        setTimeout(function(){th.scrollTo({top:th.scrollHeight,behavior:reduce?'auto':'smooth'});},60);
+      },at);})(s,t);
+      t+= s.k==='out'?1500:1900;
+    });
+  }
+  // start each demo when visible
+  threads.forEach(function(th,i){
+    if('IntersectionObserver' in window && !reduce){
+      var started=false;
+      var o=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting&&!started){started=true;run(i);}});},{threshold:.35});
+      o.observe(th);
+      later(i,function(){if(!started){started=true;run(i);}},2500);
+    } else run(i);
+  });
+  document.querySelectorAll('[data-replay]').forEach(function(b){b.addEventListener('click',function(){
+    // replay the nearest thread, or all if the button is outside a phone
+    var phone=b.closest('.phone');
+    if(phone){threads.forEach(function(th,i){if(phone.contains(th))run(i);});}
+    else threads.forEach(function(_,i){run(i);});
+  });});
+})();
+</script>
+</body>
+</html>
