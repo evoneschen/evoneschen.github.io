@@ -236,7 +236,185 @@ footer{border-top:1px solid var(--line);padding:44px 0 40px}
 .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.msg,.sys,.booked{transition:none}.typing i{animation:none}}
+
+/* Cinematic late-night redesign */
+@font-face{font-family:"Instrument Serif";src:url(assets/InstrumentSerif-Regular.woff) format("woff");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(assets/InstrumentSerif-Italic.woff) format("woff");font-weight:400;font-style:italic;font-display:swap}
+:root{--muted:#aaa59d;--muted2:#918c84;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);--serif:"Instrument Serif",Georgia,serif}
+html,body{background:#000}
+body{overflow-x:clip;position:relative;isolation:isolate}
+body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;background:url(assets/grain.png) repeat;opacity:.045;mix-blend-mode:screen}
+::selection{background:var(--amber);color:#000}
+.wrap{max-width:1280px}
+header{background:rgba(0,0,0,.76);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav{height:68px}
+.nav ul{gap:30px}
+.nav ul a{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#bdb8af}
+.nav ul a:hover{color:var(--amber)}
+.mobile-menu{background:#000;position:relative;z-index:2}
+@media(max-width:899px){.nav .right>.btn{display:none}}
+.menu-btn{width:40px;height:40px;border-radius:50%;border-color:rgba(255,255,255,.18)}
+
+.btn{border-radius:999px;padding:16px 25px;font-size:14px}
+.btn-primary{background:#f5f0e7;color:#000}
+.btn-ghost{background:rgba(255,255,255,.025);border-color:rgba(255,255,255,.22)}
+.btn-sm{padding:12px 19px;font-size:12px}
+
+h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.015em}
+h2{font-size:clamp(42px,5.8vw,76px);line-height:.98;text-wrap:balance}
+h3{font-weight:500}
+.lead{color:#b9b4ab;font-size:16px;line-height:1.8}
+
+.eyebrow{display:flex;align-items:center;width:100%;gap:12px;font-size:10.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#d8d1c5;line-height:1.6}
+.eyebrow::before{content:"";flex:0 0 28px;width:28px;height:1px;border-radius:0;background:var(--amber)}
+.eyebrow b{font-weight:500;color:var(--amber)}
+.eyebrow::after{content:"";flex:1;height:1px;min-width:16px;background:linear-gradient(90deg,rgba(232,148,12,.55),rgba(232,148,12,.08))}
+.sec{position:relative;padding:88px 0;border-top:0;isolation:isolate}
+.sec+.sec::before,.hero+.sec::before{content:"";position:absolute;top:0;left:var(--pad);right:var(--pad);height:1px;background:linear-gradient(90deg,rgba(232,148,12,.38),rgba(255,255,255,.09) 22%,rgba(255,255,255,.04) 100%);pointer-events:none}
+.sec-head{margin-bottom:38px;gap:22px}
+.sec>.wrap{position:relative}
+#problem,#demo,#about{overflow:clip}
+#problem::after,#demo::after,#about::after{content:"";position:absolute;z-index:-1;width:650px;height:650px;right:-380px;top:15%;background:radial-gradient(circle,rgba(232,148,12,.10),transparent 68%);pointer-events:none}
+#demo::after{right:auto;left:-400px;background:radial-gradient(circle,rgba(47,62,91,.13),transparent 68%)}
+
+/* Hero */
+.hero{padding:28px 0 90px;isolation:isolate;background:#000}
+.hero::before{content:"";position:absolute;z-index:-1;inset:0;width:auto;height:auto;max-width:none;max-height:none;border-radius:0;
+ background:
+ radial-gradient(ellipse 90% 42% at 95% 18%,rgba(232,148,12,.34),rgba(180,100,12,.14) 38%,transparent 72%),
+ radial-gradient(ellipse 70% 35% at 65% 85%,rgba(232,148,12,.12),transparent 72%),
+ radial-gradient(ellipse 80% 50% at 0% 0%,rgba(30,39,58,.18),transparent 70%);}
+.hero-light{position:absolute;z-index:-1;inset:0;overflow:hidden;pointer-events:none}
+.hero-light::before{content:"";position:absolute;width:110%;height:150%;right:-35%;top:-40%;transform:rotate(28deg);
+ background:linear-gradient(90deg,transparent 0%,rgba(255,190,100,.025) 18%,rgba(255,190,100,.11) 18.3% 25%,transparent 25.4% 32%,rgba(255,190,100,.10) 32.4% 44%,transparent 44.4% 51%,rgba(255,190,100,.075) 51.4% 62%,transparent 62.4%);
+ -webkit-mask-image:radial-gradient(ellipse at 55% 35%,#000,transparent 65%);mask-image:radial-gradient(ellipse at 55% 35%,#000,transparent 65%);}
+.hero-light::after{content:"";position:absolute;left:0;right:0;bottom:0;height:180px;background:linear-gradient(transparent,#000)}
+.hero-grid{display:flex;flex-direction:column;gap:0}
+.hero-copy,.hero-details{display:contents}
+.hero-top{order:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:16px;margin-bottom:48px;border-bottom:1px solid rgba(255,255,255,.12)}
+.hero-top .eyebrow{width:auto;flex:1;gap:9px;font-size:9.5px;letter-spacing:.13em}
+.hero-top .eyebrow::before{flex-basis:16px;width:16px}
+.hero-top .eyebrow::after{display:none}
+.clock{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#d8d1c5;font-variant-numeric:tabular-nums}
+.clock::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px rgba(232,148,12,.8);animation:pulse 4s ease-in-out infinite}
+.hero h1{order:1;max-width:none;font-family:var(--serif);font-size:clamp(54px,15.1vw,76px);font-weight:400;letter-spacing:-.025em;line-height:.91;margin:0 0 30px;text-wrap:balance}
+.hero h1 em{display:block;font-family:var(--serif);font-style:italic;font-weight:400;color:#f0a12a;letter-spacing:-.02em;padding-bottom:.06em}
+.hero-details{display:contents}
+.hero .lead{order:2;font-size:15.5px;line-height:1.8;max-width:46ch}
+.hero-cta{order:3;margin-top:30px}
+.hero-meta{order:5;margin-top:64px;padding-top:22px;font-size:11px;letter-spacing:.03em;color:#aaa59d;gap:10px 20px}
+.hero-visual{order:4;margin-top:70px;position:relative}
+.hero-visual::before{content:"";position:absolute;z-index:-1;inset:10% -10% 5%;background:radial-gradient(ellipse,rgba(232,148,12,.22),transparent 68%);pointer-events:none}
+.hero-copy>*,.hero-cta{animation:enter 1.3s cubic-bezier(.2,.7,.2,1) both}
+@keyframes enter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+
+@media(min-width:960px){
+ .nav{height:78px}
+ .sec{padding:140px 0}
+ .sec-head{margin-bottom:60px}
+ .hero{padding:32px 0 90px}
+ .hero-grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;row-gap:0;align-items:start}
+ .hero-top{grid-column:1/-1;grid-row:1;margin-bottom:64px}
+ .hero-top .eyebrow,.clock{font-size:11px;letter-spacing:.18em}
+ .hero h1{grid-column:1/-1;grid-row:2;font-size:clamp(100px,10.6vw,154px);line-height:.86;margin:0 0 76px;text-wrap:initial;max-width:1000px}
+ .hero h1 em{display:inline;margin-left:.08em}
+ .hero .lead{grid-column:1/7;grid-row:3;align-self:start;font-size:18px;padding-top:40px}
+ .hero-cta{grid-column:1/7;grid-row:4;margin-top:36px}
+ .hero-visual{grid-column:8/13;grid-row:3/7;margin-top:0}
+ .hero-meta{grid-column:1/7;grid-row:5;margin-top:auto;align-self:end;padding-bottom:20px}
+}
+@media(min-width:960px){
+ .hero-grid{grid-template-rows:auto auto auto auto 1fr auto}
+ .hero-meta{grid-row:6;margin-top:0}
+}
+
+/* Demo */
+.phone{border:1px solid rgba(255,255,255,.18);background:linear-gradient(145deg,rgba(35,31,26,.88),rgba(5,5,5,.94) 40%,rgba(20,17,13,.9));box-shadow:0 45px 100px -20px #000,0 0 80px -20px rgba(232,148,12,.22),inset 0 1px 0 rgba(255,255,255,.13)}
+.phone-screen{background:linear-gradient(180deg,rgba(12,11,10,.96),rgba(3,3,3,.97));border-color:rgba(255,255,255,.07)}
+.msg.in{background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.05)}
+.msg.out{background:#eee8dc}
+.replay{background:#f5f0e7}
+.demo-note{color:#918c84;font-size:11.5px;letter-spacing:.02em;margin-top:36px}
+.demo-points{margin-top:36px;gap:0;border-top:1px solid var(--line)}
+.demo-points li{display:grid;padding:20px 0;border-bottom:1px solid var(--line);gap:16px}
+
+/* Glassy panels */
+.card,.plan,.pilot,.example,.about-mark{
+ background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.018) 45%,rgba(255,255,255,.008));
+ border:1px solid rgba(255,255,255,.11);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 24px 60px -30px #000;
+ -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+}
+.card{border-radius:16px;padding:30px 24px}
+.card .n{font-size:11px;letter-spacing:.18em}
+.card h3{font-family:var(--serif);font-size:30px;font-weight:400;letter-spacing:0;line-height:1.05;margin:28px 0 12px}
+.card p{line-height:1.75}
+.example{border:1px solid rgba(232,148,12,.25);border-left:2px solid rgba(232,148,12,.7);border-radius:4px;padding:24px;background:linear-gradient(90deg,rgba(232,148,12,.075),rgba(255,255,255,.015))}
+.example .lbl{color:#cba66e;font-size:10px}
+.example p{line-height:1.8}
+
+.svc{border-top:1px solid var(--line)}
+.svc-item{padding:38px 0;border-bottom-color:var(--line)}
+.svc-item .k{color:var(--amber);font-size:11px;letter-spacing:.16em}
+.svc-item h3{font-family:var(--serif);font-weight:400;font-size:clamp(36px,4.3vw,56px);letter-spacing:-.01em;line-height:1;margin-bottom:14px}
+.svc-item p{line-height:1.8}
+.svc-item li::before{width:8px;height:1px;border-radius:0;top:.85em}
+@media(min-width:860px){.svc-item{padding:52px 0;transition:background .4s}.svc-item:hover{background:linear-gradient(90deg,rgba(232,148,12,.06),transparent)}}
+.step{padding:28px 0}
+.step h3{font-family:var(--serif);font-weight:400;font-size:31px;line-height:1.05;letter-spacing:0;margin-bottom:10px}
+.step p{line-height:1.8}
+@media(min-width:860px){.step{border-top-color:rgba(232,148,12,.45)}}
+
+.pilot{border-radius:20px;background:radial-gradient(ellipse at 100% 0%,rgba(232,148,12,.18),transparent 55%),linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.012));padding:32px 24px}
+.pilot::after{display:none}
+.pilot h2{margin:26px 0 20px}
+.pilot-big b{font-family:var(--serif);font-weight:400;font-size:clamp(100px,14vw,156px);letter-spacing:-.03em;line-height:.9;color:#f5f0e7}
+.pilot li{line-height:1.7}
+.pilot .fine{color:#a09a90;line-height:1.7}
+@media(min-width:900px){.pilot{padding:64px}}
+
+.plan{border-radius:18px;padding:30px 24px}
+.plan h3{font-family:var(--serif);font-weight:400;font-size:36px;line-height:1.05;letter-spacing:0}
+.plan .tag{font-size:10px;letter-spacing:.18em}
+.price{margin-top:30px}
+.price b{font-family:var(--serif);font-weight:400;font-size:64px;line-height:1;letter-spacing:-.02em}
+.plan.featured{background:radial-gradient(ellipse at 100% 0%,rgba(232,148,12,.19),transparent 60%),linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.015));border-color:rgba(232,148,12,.55);box-shadow:inset 0 1px 0 rgba(255,205,140,.16),0 30px 80px -35px rgba(232,148,12,.22)}
+.plan li.off{color:#85807a}
+.price-notes{line-height:1.8}
+
+.about-mark{border-radius:20px;background:linear-gradient(115deg,transparent 35%,rgba(232,148,12,.10) 50%,transparent 65%),radial-gradient(circle at 75% 20%,rgba(232,148,12,.24),transparent 65%),#050505;aspect-ratio:4/3;max-width:100%}
+#about .about-grid>div:last-child h2{margin:26px 0 24px!important}
+#about .about-grid>div:last-child>p{color:#b9b4ab;font-size:16px;line-height:1.85;margin-top:16px;max-width:58ch}
+#about .about-grid>div:last-child>p:last-child{font-family:var(--serif);font-style:italic;font-size:28px;line-height:1.2;color:#f5f0e7;margin-top:26px}
+@media(min-width:860px){.about-mark{aspect-ratio:1/1;max-width:400px}}
+
+.contact{isolation:isolate;overflow:clip;background:radial-gradient(ellipse 75% 65% at 50% 100%,rgba(232,148,12,.23),rgba(232,148,12,.07) 45%,transparent 75%)}
+.contact h2{font-size:clamp(48px,7.4vw,100px);line-height:.95;max-width:15ch;margin:28px auto 26px}
+.contact .eyebrow{width:auto;display:inline-flex;justify-content:center}
+.contact-lines a{border-color:rgba(232,148,12,.4)}
+footer{position:relative;background:#000;border-top-color:var(--line);padding:48px 0}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 1.25s cubic-bezier(.2,.7,.2,1),transform 1.25s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(min-width:760px){
+ .prob-grid>.reveal:nth-child(2),.plans>.reveal:nth-child(2),.steps>.reveal:nth-child(2){transition-delay:.12s}
+ .prob-grid>.reveal:nth-child(3),.plans>.reveal:nth-child(3),.steps>.reveal:nth-child(3){transition-delay:.24s}
+ .steps>.reveal:nth-child(4){transition-delay:.36s}
+}
+@media(max-width:359px){
+ .hero h1{font-size:49px}
+ .hero-top{align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .reveal{opacity:1!important;transform:none!important;transition:none!important}
+ .hero-copy>*,.hero-cta,.clock::before{animation:none!important}
+}
+@media print{body::after{display:none}.reveal{opacity:1;transform:none}}
+
 </style>
+<noscript><style>.reveal,.hero-copy>*{opacity:1!important;transform:none!important;animation:none!important}</style></noscript>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -269,12 +447,16 @@ footer{border-top:1px solid var(--line);padding:44px 0 40px}
 <main id="main">
 <!-- HERO -->
 <section class="hero">
+  <div class="hero-light" aria-hidden="true"></div>
   <div class="wrap hero-grid">
-    <div>
+    <div class="hero-top">
       <span class="eyebrow">Twin Cities &middot; Websites, ads &amp; AI automation</span>
+      <time class="clock" data-clock title="Local time in Minneapolis">MPLS local time</time>
+    </div>
+    <div class="hero-copy">
       <h1>We keep your business answering, booking and selling <em>after hours.</em></h1>
       <p class="lead">When you're on a job site, with a client, or asleep, your phone still rings. Afterhours Media builds the website, runs the ads, and sets up the AI receptionist and missed-call text-back that turn those calls into booked jobs.</p>
-      <div class="cta-row">
+      <div class="cta-row hero-cta">
         <a class="btn btn-primary" href="#contact">Get a free demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-ghost" href="#demo">Watch the AI answer</a>
       </div>
@@ -282,7 +464,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 40px}
         <span>Home-service contractors</span><span>Restaurants</span><span>Salons</span><span>Minneapolis &amp; St. Paul</span>
       </div>
     </div>
-    <div>
+    <div class="hero-visual">
       <div class="phone" aria-label="Demo of an AI receptionist text conversation">
         <div class="phone-screen">
           <div class="ph-status"><span>11:47 PM</span><span aria-hidden="true" style="letter-spacing:1px;font-size:10px">&#9679;&#9679;&#9679;&#9679;</span></div>
@@ -305,7 +487,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 40px}
 <section class="sec" id="problem">
   <div class="wrap">
     <div class="sec-head split reveal">
-      <div><span class="eyebrow">The problem</span><h2 style="margin-top:18px">A missed call after hours is a job that calls someone else.</h2></div>
+      <div><span class="eyebrow"><b>01 /</b> The problem</span><h2 style="margin-top:18px">A missed call after hours is a job that calls someone else.</h2></div>
       <p class="lead">Most people who can't reach a business don't leave a voicemail. They move on to the next name on the list. If your crew is on site all day or your shop closes at night, those leads slip away without you ever knowing.</p>
     </div>
     <div class="prob-grid">
@@ -323,7 +505,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 40px}
 <!-- SERVICES -->
 <section class="sec" id="services">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="eyebrow">What we do</span><h2>Three pieces that work as one system.</h2><p class="lead">Get found, get the call, and never let the call go cold.</p></div>
+    <div class="sec-head reveal"><span class="eyebrow"><b>02 /</b> What we do</span><h2>Three pieces that work as one system.</h2><p class="lead">Get found, get the call, and never let the call go cold.</p></div>
     <div class="svc">
       <div class="svc-item reveal">
         <div class="k">01</div>
@@ -348,7 +530,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 40px}
 <section class="sec" id="demo">
   <div class="wrap demo-grid">
     <div class="reveal">
-      <span class="eyebrow">See it work</span>
+      <span class="eyebrow"><b>03 /</b> See it work</span>
       <h2 style="margin:18px 0 16px">11:47 PM. You missed the call. It still got booked.</h2>
       <p class="lead">This is what a customer sees when they call after hours and nobody picks up: a text within seconds, a short conversation, and an estimate on the calendar by morning.</p>
       <ul class="demo-points">
@@ -380,7 +562,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 40px}
 <!-- HOW IT WORKS -->
 <section class="sec" id="how">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="eyebrow">How it works</span><h2>Simple, mostly by email, built around your schedule.</h2></div>
+    <div class="sec-head reveal"><span class="eyebrow"><b>04 /</b> How it works</span><h2>Simple, mostly by email, built around your schedule.</h2></div>
     <div class="steps">
       <div class="step reveal"><div class="num">01</div><div><h3>Tell us about your business</h3><p>A short questionnaire by email: your services, service area, average job value, and who answers the phone today.</p></div></div>
       <div class="step reveal"><div class="num">02</div><div><h3>See your demo</h3><p>We put together a proposal with the right package, the pilot option, and a demo built for your business.</p></div></div>
@@ -396,7 +578,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 40px}
     <div class="pilot reveal">
       <div class="pilot-grid">
         <div>
-          <span class="eyebrow">Low-risk way to start</span>
+          <span class="eyebrow"><b>05 /</b> Low-risk way to start</span>
           <h2>The Spring Lead Pilot</h2>
           <div class="pilot-big"><b>14</b><span>days of Meta ads</span></div>
           <p class="lead" style="margin-top:14px">You pay only your ad spend. No management fee during the pilot.</p>
@@ -421,7 +603,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 40px}
 <!-- PRICING -->
 <section class="sec" id="pricing">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="eyebrow">Packages</span><h2>Clear pricing. No long contracts.</h2><p class="lead">Month-to-month after the first 3 months. Pick what fits, or start with the pilot.</p></div>
+    <div class="sec-head reveal"><span class="eyebrow"><b>06 /</b> Packages</span><h2>Clear pricing. No long contracts.</h2><p class="lead">Month-to-month after the first 3 months. Pick what fits, or start with the pilot.</p></div>
     <div class="plans">
       <div class="plan reveal">
         <div class="tag">Starter</div>
@@ -487,7 +669,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 40px}
       <svg viewBox="0 0 64 64"><path fill="#fff" fill-rule="evenodd" d="M27.2 17.5a14.5 14.5 0 1 0 0 29 14.5 14.5 0 0 0 0-29zm0 8.6a5.9 5.9 0 1 1 0 11.8 5.9 5.9 0 0 1 0-11.8z"/><rect x="35.2" y="17.5" width="8.2" height="29" fill="#fff"/><circle cx="50.6" cy="42.3" r="4.3" fill="#E8940C"/></svg>
     </div>
     <div class="reveal">
-      <span class="eyebrow">About</span>
+      <span class="eyebrow"><b>07 /</b> About</span>
       <h2 style="margin-top:18px">Built by someone who works nights.</h2>
       <p>I'm Evan, the founder of Afterhours Media here in the Twin Cities. I work nights, so I know what it's like to be unavailable when someone needs you. That's the gap this business closes: your customers get an answer, even when you can't pick up.</p>
       <p>You'll work with me directly, by email, on your schedule.</p>
@@ -498,7 +680,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 40px}
 <!-- CONTACT -->
 <section class="sec contact" id="contact">
   <div class="wrap reveal">
-    <span class="eyebrow" style="justify-content:center">Contact</span>
+    <span class="eyebrow" style="justify-content:center"><b>08 /</b> Contact</span>
     <h2>Let's make sure nobody gets your voicemail.</h2>
     <p class="lead">Tell me about your business and I'll put together a free demo showing how it could answer, book and follow up after hours.</p>
     <div class="contact-links">
@@ -527,13 +709,27 @@ footer{border-top:1px solid var(--line);padding:44px 0 40px}
   mb.addEventListener('click',function(){var o=mm.classList.toggle('open');mb.setAttribute('aria-expanded',o);});
   mm.addEventListener('click',function(e){if(e.target.tagName==='A'){mm.classList.remove('open');mb.setAttribute('aria-expanded','false');}});
 
+
+  // live Minneapolis time
+  var clocks=document.querySelectorAll('[data-clock]');
+  function updateClock(){
+    try{
+      var now=new Date();
+      var time=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',hour:'numeric',minute:'2-digit',hour12:true}).format(now);
+      clocks.forEach(function(c){c.textContent='MPLS '+time;c.setAttribute('datetime',now.toISOString());});
+    }catch(e){}
+  }
+  updateClock();
+  setInterval(updateClock,15000);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)updateClock();});
+
   // reveal
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var els=document.querySelectorAll('.reveal');
   if('IntersectionObserver' in window && !reduce){
-    var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{threshold:.12});
+    var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{threshold:0,rootMargin:'0px 0px -40px 0px'});
     els.forEach(function(e){io.observe(e);});
-    setTimeout(function(){els.forEach(function(e){e.classList.add('in');});},3000);
+
   } else { els.forEach(function(e){e.classList.add('in');}); }
 
   // demo conversation (sample, no backend)
